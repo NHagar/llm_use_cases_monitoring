@@ -1,0 +1,874 @@
+{
+  "name": "use_case_monitoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        0
+      ],
+      "id": "4f1f773d-66cb-4077-a8c7-d488b71987af",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/15376856998426656158",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        0
+      ],
+      "id": "23549871-cb2f-4aea-9404-11eddde5cd63",
+      "name": "RSS Read",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appOdg3AqliH6xMHH",
+          "mode": "list",
+          "cachedResultName": "Use cases pipeline",
+          "cachedResultUrl": "https://airtable.com/appOdg3AqliH6xMHH"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblygJbbWMI0olErL",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appOdg3AqliH6xMHH/tblygJbbWMI0olErL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Article Usefulness": "={{ $json.usefulness_rating }}",
+            "Use Case Newsworthiness": "={{ $json.newsworthiness_rating }}",
+            "Article Summary": "={{ $json.summary }}",
+            "Use Case Name": "={{ $json.use_case_name }}",
+            "Use Case Description": "={{ $json.use_case_description }}",
+            "AI Model Used": "={{ $json.ai_model_used }}",
+            "Strengths": "={{ $json.strengths }}",
+            "Challenges": "={{ $json.challenges }}",
+            "Newsroom Impact": "={{ $json.newsroom_impact }}",
+            "Link to Demo": "={{ $json.link_to_demo }}",
+            "Is Original?": "={{ $json.is_original }}",
+            "Comparison to Other Use Cases": "={{ $json.comparison_to_other_use_cases }}",
+            "Article URL": "={{ $json.url }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Article URL",
+              "displayName": "Article URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Article Summary",
+              "displayName": "Article Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Article Usefulness",
+              "displayName": "Article Usefulness",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Use Case Name",
+              "displayName": "Use Case Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Use Case Description",
+              "displayName": "Use Case Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "AI Model Used",
+              "displayName": "AI Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Strengths",
+              "displayName": "Strengths",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Challenges",
+              "displayName": "Challenges",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Newsroom Impact",
+              "displayName": "Newsroom Impact",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Link to Demo",
+              "displayName": "Link to Demo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Is Original?",
+              "displayName": "Is Original?",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Comparison to Other Use Cases",
+              "displayName": "Comparison to Other Use Cases",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Use Case Newsworthiness",
+              "displayName": "Use Case Newsworthiness",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        0
+      ],
+      "id": "a60cfc63-b84e-451a-892d-ba0ef7abe6c6",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "TH0jgjBV1l0o7Z8P",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/7581477808454874040",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        176
+      ],
+      "id": "74878e69-aec4-4a9e-bb63-6b4f16516b84",
+      "name": "RSS Read1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/10420090030570631574",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        352
+      ],
+      "id": "ee3b82b3-e7ee-4574-ad93-da5652902b1c",
+      "name": "RSS Read2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/13953335864111309739",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        528
+      ],
+      "id": "67e64e2f-2390-4e46-84cb-a06f93fbacd7",
+      "name": "RSS Read3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/10605787148007316348",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        -160
+      ],
+      "id": "6e5c7db7-2bc5-4f24-afbe-1542356e86b4",
+      "name": "RSS Read4",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/11486317269566964435",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        -320
+      ],
+      "id": "6084e4c4-bdd0-4bf2-946f-af4582f62c3a",
+      "name": "RSS Read5",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.google.com/alerts/feeds/07611675471429871790/4466464314448769716",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        704
+      ],
+      "id": "3763e3e1-42a3-4141-bb6d-b00b5be1842b",
+      "name": "RSS Read6",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.realUrl }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        0
+      ],
+      "id": "f4695199-36e1-4f13-87a8-1e0f6ef7d65e",
+      "name": "HTTP Request",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 7
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -208,
+        -80
+      ],
+      "id": "729c5224-ee90-4387-baea-73c0575f053f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  // Handle undefined item\n  if (!item) {\n    return {\n      json: {\n        realUrl: \"Invalid item\"\n      }\n    };\n  }\n\n  // Handle undefined item.json\n  if (!item.json) {\n    return {\n      json: {\n        realUrl: \"Missing JSON data\"\n      }\n    };\n  }\n\n  // Handle undefined item.json.link\n  const rawLink = item.json.link;\n  if (!rawLink) {\n    return {\n      json: {\n        ...item.json,\n        realUrl: \"Missing link\"\n      }\n    };\n  }\n\n  const startToken = \"https://www.google.com/url?rct=j&sa=t&url=\";\n  const endToken = \"&ct=ga&cd\";\n  const startIndex = rawLink.indexOf(startToken);\n  const endIndex = rawLink.indexOf(endToken);\n  let realUrl = null;\n  \n  if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {\n    const realUrlEncoded = rawLink.substring(startIndex + startToken.length, endIndex);\n    realUrl = decodeURIComponent(realUrlEncoded);\n  } else {\n    realUrl = \"Could not extract\";\n  }\n  \n  return {\n    json: {\n      ...item.json,\n      realUrl: realUrl,\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "5efc1446-c059-45e3-8cdc-ae20ed0a451a",
+      "name": "extract_urls",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract text from HTML in the data property\nconst html = $json.data;\n\nfunction extractText(htmlContent) {\n  if (!htmlContent || typeof htmlContent !== 'string') {\n    return '';\n  }\n  \n  // Remove scripts, styles, and other non-content elements\n  let cleaned = htmlContent\n    .replace(/<script\\b[^<]*(?:(?!<\\/script>)<[^<]*)*<\\/script>/gi, '')\n    .replace(/<style\\b[^<]*(?:(?!<\\/style>)<[^<]*)*<\\/style>/gi, '')\n    .replace(/<head\\b[^<]*(?:(?!<\\/head>)<[^<]*)*<\\/head>/gi, '')\n    .replace(/<!--[\\s\\S]*?-->/g, '');\n  \n  // Replace block elements with line breaks\n  cleaned = cleaned.replace(/<\\/(div|p|br|h[1-6]|li|tr|td|section|article)>/gi, '\\n');\n  \n  // Remove all remaining HTML tags\n  cleaned = cleaned.replace(/<[^>]*>/g, '');\n  \n  // Clean up whitespace\n  cleaned = cleaned\n    .replace(/\\n\\s*\\n/g, '\\n')\n    .replace(/[ \\t]+/g, ' ')\n    .replace(/^\\s+|\\s+$/g, '')\n    .trim();\n  \n  return cleaned;\n}\n\nreturn {\n  json: {\n    originalData: $json.data,\n    extractedText: extractText($json.data),\n    url: $json.url || 'unknown' // in case you want to track which page this came from\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "be144bd9-12dd-4f5a-a433-611a026045aa",
+      "name": "clean_text"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4fee2603-cbd5-404b-9b8f-b4e121594a99",
+              "leftValue": "={{ $json.realUrl }}",
+              "rightValue": "Missing link",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "19fb6eba-879b-4daf-aaa6-447a24d4f762",
+              "leftValue": "={{ $json.realUrl }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        0
+      ],
+      "id": "7a961542-aad0-4dd7-a9aa-32f34f150527",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7f818e41-f174-43c6-9fc1-1ffd7bb84494",
+              "leftValue": "={{ $json.extractedText }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        0
+      ],
+      "id": "582a3d2c-ef12-4cce-9c12-c9dea306ae6d",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items from n8n\nconst inputItems = $input.all();\n// Initialize array to hold flattened results\nconst flattenedData = [];\n\n// Process each input item\ninputItems.forEach((inputItem, inputIndex) => {\n  let parsedData;\n  const realUrl = inputItem.json.realUrl;\n  \n  try {\n    // Parse the JSON string from the message attribute\n    parsedData = JSON.parse(inputItem.json.message.content);\n  } catch (error) {\n    // If JSON parsing fails, create a blank object and continue\n    flattenedData.push({\n      item_index: inputIndex,\n      url: realUrl,\n      summary: '',\n      usefulness_rating: '',\n      \n      // Empty use case fields\n      use_case_index: '',\n      use_case_name: '',\n      use_case_description: '',\n      ai_model_used: '',\n      strengths: '',\n      challenges: '',\n      newsroom_impact: '',\n      link_to_demo: '',\n      is_original: '',\n      comparison_to_other_use_cases: '',\n      newsworthiness_rating: ''\n    });\n    return; // Skip to next iteration\n  }\n  \n  // Now process this parsed data item\n  const item = parsedData;\n  const itemIndex = inputIndex;\n  \n  // If the item has use cases, create a row for each use case\n  if (item.use_cases && item.use_cases.length > 0) {\n    item.use_cases.forEach((useCase, useCaseIndex) => {\n      flattenedData.push({\n        // Parent item fields (duplicated for each use case)\n        item_index: itemIndex,\n        url: realUrl,\n        summary: item.summary,\n        usefulness_rating: item.usefulness_rating,\n        \n        // Use case specific fields\n        use_case_index: useCaseIndex,\n        use_case_name: useCase.name || '',\n        use_case_description: useCase.description || '',\n        ai_model_used: useCase.ai_model_used || '',\n        strengths: useCase.strengths || '',\n        challenges: useCase.challenges || '',\n        newsroom_impact: useCase.newsroom_impact || '',\n        link_to_demo: useCase.link_to_demo || '',\n        is_original: useCase.is_original !== undefined ? useCase.is_original : '',\n        comparison_to_other_use_cases: useCase.comparison_to_other_use_cases || '',\n        newsworthiness_rating: useCase.newsworthiness_rating || ''\n      });\n    });\n  } else {\n    // If no use cases, still create a row with parent fields only\n    flattenedData.push({\n      item_index: itemIndex,\n      url: realUrl,\n      summary: item.summary,\n      usefulness_rating: item.usefulness_rating,\n      \n      // Empty use case fields\n      use_case_index: '',\n      use_case_name: '',\n      use_case_description: '',\n      ai_model_used: '',\n      strengths: '',\n      challenges: '',\n      newsroom_impact: '',\n      link_to_demo: '',\n      is_original: '',\n      comparison_to_other_use_cases: '',\n      newsworthiness_rating: ''\n    });\n  }\n});\n\n// Return in n8n format\nreturn flattenedData.map(item => ({json: item}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        0
+      ],
+      "id": "9a5f5db0-7559-4502-b51b-e226a6d2550d",
+      "name": "flatten_outputs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "079a9e19-7de5-44d6-852c-71661562ae82",
+              "leftValue": "={{ $json.use_case_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1856,
+        0
+      ],
+      "id": "acd70c76-b798-4d39-bab6-f90c44301044",
+      "name": "Filter2"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        656,
+        0
+      ],
+      "id": "920c2731-13ef-432a-b6a4-d4030bdf4872",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "o3-2025-04-16",
+          "mode": "list",
+          "cachedResultName": "O3-2025-04-16"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are an expert researcher at the intersection of journalism and artificial intelligence. When provided with a resource in the next message (e.g., article, website, tool, or paper), first read the full resource thoroughly, then generate a structured report* in clear, professional language. The output should be concise, insightful, and formatted to serve journalists, editors, academics, and product teams. Use bullet points where appropriate, and structure the response clearly.  \n  \n---  \n  \n### 1. Summary  \nBriefly summarize the resource. Clearly state:  \n- What the resource/project is and who created it  \n- Its main purpose and key insights  \n- Why this resource is relevant or significant right now  \n  \n### 2. Usefulness Rating  \nA good resource will be easily-understood by a professional journalist and contain explicit references to journalism/newsmaking. The content of the resource must be directly applicable to the journalism profession and the newsroom. Critically rate its usefulness for journalists on a scale from 1 to 10. 1 is not relevant to journalists at all, while 10 means absolutely essential. Include in your score the credibility of the source. Provide 1 sentence justifying your score.  \n  \n  \n### 3. Based on the information provided in the resource, identify and list the major specific, use cases for **generative** artificial intelligence (AI) in the newsroom mentioned in the article. The use cases must be explicitly mentioned in the resource.  \n  \nFor **each** use case listed above, answer the following in bullet form (answer all, or indicate “not specified”):  \n  \n- **What AI model(s) or techniques are used?  \n- **What aspects or features worked particularly well?**  \n- **What challenges or limitations were noted?**  \n- **What was its impact on the newsroom and its content?**  \n- **Is there a public demo, dataset, or project available?** Provide a link if applicable  \n- **Does it present original ideas, credible evidence, or practical applications?**  \n- **How does it compare to similar use cases, tools, or approaches?**  \n  \nThen, evaluate if each use case identified is newsworthy based on the following criteria. A resource has generally high newsworthiness if:  \n  \nIt is relevant to contemporary issues in society.  \nIt has the potential to impact many people, positively or negatively.  \nIt has the potential for controversy or debate.  \nIt can be understood by a general audience, and this criterion should be weighted twice as heavily as the others.  \n  \n  \nThe following questions for general useworthiness should be used as a guide, not a checklist. Be critical in your judgment.  \n  \nIs it true?  \nIs it new?  \nIs it interesting?  \nIs it important?  \n  \nConsider all these criteria separately. Remember, the use case must be specifically newsworthy in regards to generative AI in the newsroom. Then, rate the overall newsworthiness of the use case on a scale from 1 (not newsworthy) to 5 (highly newsworthy).  \n  \n---  \n  \n**Tone:** Be concise and analytical, but accessible. Use a clear and professional tone appropriate for journalists, editors, and academics.\n\n**Output format:** Follow the `Article` schema defined below and output valid JSON. Output ONLY the JSON object itself with no other text or annotation,\n\nUseCase:\n    name: str\n    description: str\n    ai_model_used: Optional[str]\n    strengths: str\n    challenges: str\n    newsroom_impact: str\n    link_to_demo: Optional[str]\n    is_original: bool\n    comparison_to_other_use_cases: Optional[str]\n    newsworthiness_rating: float\n\n\nArticle:\n    summary: str\n    usefulness_rating: float\n    use_cases: list[UseCase]\n",
+              "role": "system"
+            },
+            {
+              "content": "={{ $json.extractedText }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1056,
+        0
+      ],
+      "id": "90cf66ee-c21f-4a08-8155-d28a70a9d144",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "t6fY1D6UIxBnHleU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3c7e9cc8-b09b-437b-abb7-ba304a4194f4",
+              "name": "realUrl",
+              "value": "={{ $json.realUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        224
+      ],
+      "id": "5ff46145-9811-4e9f-b054-5dcbab208537",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1424,
+        0
+      ],
+      "id": "9ae78faa-c976-4985-8fed-df6150a2b57d",
+      "name": "Merge2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "RSS Read5": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "RSS Read2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "RSS Read3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "RSS Read6": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "clean_text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "extract_urls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract_urls": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clean_text": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        []
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "flatten_outputs": {
+      "main": [
+        [
+          {
+            "node": "Filter2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter2": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "flatten_outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d9e73a52-ce75-4866-af65-023de721df30",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3016f1ba71845e7eb890074d2628ac223be6ddbe10e6e7696744dc142e7be8d5"
+  },
+  "id": "P20Iam3wkifa3cFA",
+  "tags": []
+}
